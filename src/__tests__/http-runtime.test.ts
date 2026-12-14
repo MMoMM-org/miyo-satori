@@ -6,15 +6,18 @@ const clientConnectMock = vi.fn().mockResolvedValue(undefined);
 const clientListToolsMock = vi.fn().mockResolvedValue({ tools: [{ name: 'kado-read' }] });
 
 vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
-  Client: vi.fn().mockImplementation(() => ({
-    connect: clientConnectMock,
-    listTools: clientListToolsMock,
-    close: clientCloseMock,
-  })),
+  // `function`, not an arrow: vitest >=3 rejects arrow implementations called with `new`.
+  Client: vi.fn().mockImplementation(function () {
+    return {
+      connect: clientConnectMock,
+      listTools: clientListToolsMock,
+      close: clientCloseMock,
+    };
+  }),
 }));
 
 vi.mock('@modelcontextprotocol/sdk/client/streamableHttp.js', () => ({
-  StreamableHTTPClientTransport: vi.fn().mockImplementation((url: URL, options?: Record<string, unknown>) => {
+  StreamableHTTPClientTransport: vi.fn().mockImplementation(function (url: URL, options?: Record<string, unknown>) {
     transportInstances.push({ url, options });
     return {};
   }),
