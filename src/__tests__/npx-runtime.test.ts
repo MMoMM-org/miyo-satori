@@ -16,15 +16,20 @@ vi.mock('child_process', () => ({
 
 // Mock MCP SDK Client
 vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
-  Client: vi.fn().mockImplementation(() => ({
-    connect: vi.fn().mockResolvedValue(undefined),
-    listTools: vi.fn().mockResolvedValue({ tools: [{ name: 'test' }] }),
-    close: vi.fn().mockResolvedValue(undefined),
-  })),
+  // `function`, not an arrow: vitest >=3 rejects arrow implementations called with `new`.
+  Client: vi.fn().mockImplementation(function () {
+    return {
+      connect: vi.fn().mockResolvedValue(undefined),
+      listTools: vi.fn().mockResolvedValue({ tools: [{ name: 'test' }] }),
+      close: vi.fn().mockResolvedValue(undefined),
+    };
+  }),
 }));
 
 vi.mock('@modelcontextprotocol/sdk/client/stdio.js', () => ({
-  StdioClientTransport: vi.fn().mockImplementation(() => ({})),
+  StdioClientTransport: vi.fn().mockImplementation(function () {
+    return {};
+  }),
 }));
 
 import { NpxRuntime } from '../lifecycle/runtimes/npx.js';

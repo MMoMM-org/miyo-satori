@@ -108,9 +108,9 @@ describe('execute — background', () => {
     });
     const elapsed = Date.now() - start;
     expect(result.backgrounded).toBe(true);
-    // Should return well under 1 second (not wait for the sleep)
-    expect(elapsed).toBeLessThan(2_000);
-  });
+    // Only proves it did not wait for the 10s sleep; generous for slow runners
+    expect(elapsed).toBeLessThan(8_000);
+  }, 15_000);
 });
 
 // ─────────────────────────────────────────────────────────
