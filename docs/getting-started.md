@@ -11,12 +11,12 @@ Startup (`install.sh`), skip to [TCS-integrated path](#tcs-integrated-path) at t
 
 ## 1. Prerequisites
 
-- **Node.js ≥ 18** and **npm** must be installed on your machine.
+- **Node.js ≥ 22** and **npm** must be installed on your machine.
 
 Verify:
 
 ```bash
-node --version   # must be v18 or higher
+node --version   # must be v22 or higher
 npm --version
 ```
 
