@@ -4,7 +4,7 @@ miyo-satori is an MCP gateway server that routes tool calls to downstream MCP se
 
 ## Quick start
 
-No install needed — add the entry below to your MCP config and `npx` will fetch and run satori on demand.
+Requires Node.js 22 or newer. No install needed — add the entry below to your MCP config and `npx` will fetch and run satori on demand.
 
 ## MCP config
 
