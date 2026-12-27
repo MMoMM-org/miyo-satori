@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "better-sqlite3": "^9.0.0",
+    "better-sqlite3": "^13.2.0",
     "dockerode": "^5.0.1",
     "smol-toml": "^1.9.1"
   },
